@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Number & Word Checker</title>
+</head>
+<body style="background-color:#111; color:#fff; font-family:Arial; text-align:center;">
+
+  <h1>Odd/Even, Palindrome & Prime Checker</h1>
+
+  <!-- Input field -->
+  <input type="text" id="inputValue" placeholder="Enter a number or word">
+  <br><br>
+
+  <!-- Buttons -->
+  <button onclick="checkOddEven()">Check Odd/Even</button>
+  <button onclick="checkPalindrome()">Check Palindrome</button>
+  <button onclick="checkPrime()">Check Prime</button>
+
+  <!-- Output area -->
+  <h2 id="result">Result will appear here</h2>
+
+  <!-- JavaScript -->
+  <script>
+    function checkOddEven() {
+      let value = document.getElementById("inputValue").value;
+      let num = parseInt(value);
+
+      if (isNaN(num)) {
+        document.getElementById("result").innerHTML = "Please enter a valid number!";
+      } else {
+        if (num % 2 === 0) {
+          document.getElementById("result").innerHTML = num + " is Even.";
+        } else {
+          document.getElementById("result").innerHTML = num + " is Odd.";
+        }
+      }
+    }
+
+    function checkPalindrome() {
+      let str = document.getElementById("inputValue").value;
+      let cleaned = str.toLowerCase().replace(/[^a-z0-9]/g, ""); // remove spaces/symbols
+      let reversed = cleaned.split("").reverse().join("");
+
+      if (cleaned === "") {
+        document.getElementById("result").innerHTML = "Please enter a word or number!";
+      } else if (cleaned === reversed) {
+        document.getElementById("result").innerHTML = str + " is a Palindrome.";
+      } else {
+        document.getElementById("result").innerHTML = str + " is NOT a Palindrome.";
+      }
+    }
+
+    function checkPrime() {
+      let value = document.getElementById("inputValue").value;
+      let num = parseInt(value);
+
+      if (isNaN(num)) {
+        document.getElementById("result").innerHTML = "Please enter a valid number!";
+        return;
+      }
+
+      if (num <= 1) {
+        document.getElementById("result").innerHTML = num + " is NOT Prime.";
+        return;
+      }
+
+      let isPrime = true;
+      for (let i = 2; i <= Math.sqrt(num); i++) {
+        if (num % i === 0) {
+          isPrime = false;
+          break;
+        }
+      }
+
+      if (isPrime) {
+        document.getElementById("result").innerHTML = num + " is Prime.";
+      } else {
+        document.getElementById("result").innerHTML = num + " is NOT Prime.";
+      }
+    }
+  </script>
+
+</body>
+</html>

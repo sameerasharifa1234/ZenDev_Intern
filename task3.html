@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Arithmetic Operators</title>
+</head>
+<body style="background-color: #111; color: #fff; font-family: Arial; text-align: center;">
+
+  <h1>Arithmetic Operators</h1>
+  <input type="number" id="num1" placeholder="Enter first number">
+  <input type="number" id="num2" placeholder="Enter second number">
+
+  <button onclick="addNumbers()">Add</button>
+  <button onclick="subNumbers()">Sub</button>
+  <button onclick="mulNumbers()">Mul</button>
+  <button onclick="divNumbers()">Div</button>
+
+  <h2 id="result">Result will appear here</h2>
+
+  <script>
+    function addNumbers() {
+      let n1 = parseFloat(document.getElementById("num1").value);
+      let n2 = parseFloat(document.getElementById("num2").value);
+
+      let sum = n1 + n2;
+
+     
+      document.getElementById("result").innerHTML = "The addition is: " + sum;
+    }
+    function subNumbers() {
+      
+      let n1 = parseFloat(document.getElementById("num1").value);
+      let n2 = parseFloat(document.getElementById("num2").value);
+      let sub = n1 - n2;
+
+      // Show result in the website
+      document.getElementById("result").innerHTML = "The subtraction is: " + sub;
+    }
+     function mulNumbers() {
+      // Get values from input boxes
+      let n1 = parseFloat(document.getElementById("num1").value);
+      let n2 = parseFloat(document.getElementById("num2").value);
+
+      // Add them
+      let mul = n1 * n2;
+
+      // Show result in the website
+      document.getElementById("result").innerHTML = "The multiply is: " + mul;
+    }
+     function divNumbers() {
+      // Get values from input boxes
+      let n1 = parseFloat(document.getElementById("num1").value);
+      let n2 = parseFloat(document.getElementById("num2").value);
+
+      // Add them
+      let div = n1 / n2;
+
+      // Show result in the website
+      document.getElementById("result").innerHTML = "The division is: " + div;
+    }
+  </script>
+
+</body>
+</html>

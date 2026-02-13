@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>this Keyword Demo</title>
+  <style>
+    body {
+      background-color: #111;
+      color: #eee;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 40px;
+    }
+    button {
+      background: #444;
+      color: #fff;
+      border: none;
+      padding: 12px 20px;
+      margin: 10px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    button:hover {
+      background: #666;
+    }
+    .output {
+      margin-top: 20px;
+      padding: 15px;
+      background: #222;
+      border-radius: 5px;
+      min-height: 50px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Understanding <code>this</code> in JavaScript</h1>
+  <button id="methodBtn">Object Method</button>
+  <button id="arrowBtn">Arrow Function</button>
+  <button id="eventBtn">Event Handler</button>
+
+  <div class="output" id="output"></div>
+
+  <script>
+    const output = document.getElementById("output");
+
+    // 1. Object Method
+    const obj = {
+      name: "Sameera",
+      showThis: function() {
+        console.log("Object Method -> this:", this);
+        output.innerHTML = "Object Method: 'this' refers to the object → " + this.name;
+      }
+    };
+
+    // 2. Arrow Function
+    const arrowFunc = () => {
+      console.log("Arrow Function -> this:", this);
+      output.innerHTML = "Arrow Function: 'this' refers to the outer scope (window/global)";
+    };
+
+    // 3. Event Handler
+    document.getElementById("eventBtn").addEventListener("click", function() {
+      console.log("Event Handler -> this:", this);
+      output.innerHTML = "Event Handler: 'this' refers to the element → " + this.id;
+    });
+
+    // Buttons to trigger each case
+    document.getElementById("methodBtn").addEventListener("click", () => obj.showThis());
+    document.getElementById("arrowBtn").addEventListener("click", arrowFunc);
+  </script>
+</body>
+</html>

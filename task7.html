@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Array Utilities</title>
+</head>
+<body style="background-color:#111; color:#fff; font-family:Arial; text-align:center;">
+
+  <h1>Array Utilities</h1>
+
+  <!-- Input field -->
+  <input type="text" id="arrayInput" placeholder="Enter numbers separated by commas">
+  <br><br>
+
+  <!-- Buttons -->
+  <button onclick="findLargest()">Find Largest</button>
+  <button onclick="findSmallest()">Find Smallest</button>
+  <button onclick="calculateSum()">Calculate Sum</button>
+  <button onclick="countEvenOdd()">Count Even & Odd</button>
+  <button onclick="reverseArray()">Reverse Array</button>
+
+  <!-- Output area -->
+  <h2 id="result">Result will appear here</h2>
+
+  <!-- JavaScript -->
+  <script>
+    // Helper: Convert input string to array of numbers
+    function getArray() {
+      let input = document.getElementById("arrayInput").value;
+      if (input.trim() === "") return null;
+      return input.split(",").map(num => parseInt(num.trim())).filter(n => !isNaN(n));
+    }
+
+    // Find largest number
+    function findLargest() {
+      let arr = getArray();
+      if (!arr || arr.length === 0) {
+        document.getElementById("result").innerHTML = "Please enter valid numbers!";
+        return;
+      }
+      let largest = Math.max(...arr);
+      document.getElementById("result").innerHTML = "Largest Number: " + largest;
+    }
+
+    // Find smallest number
+    function findSmallest() {
+      let arr = getArray();
+      if (!arr || arr.length === 0) {
+        document.getElementById("result").innerHTML = "Please enter valid numbers!";
+        return;
+      }
+      let smallest = Math.min(...arr);
+      document.getElementById("result").innerHTML = "Smallest Number: " + smallest;
+    }
+
+    // Calculate sum of all elements
+    function calculateSum() {
+      let arr = getArray();
+      if (!arr || arr.length === 0) {
+        document.getElementById("result").innerHTML = "Please enter valid numbers!";
+        return;
+      }
+      let sum = arr.reduce((acc, val) => acc + val, 0);
+      document.getElementById("result").innerHTML = "Sum of Elements: " + sum;
+    }
+
+    // Count even and odd elements
+    function countEvenOdd() {
+      let arr = getArray();
+      if (!arr || arr.length === 0) {
+        document.getElementById("result").innerHTML = "Please enter valid numbers!";
+        return;
+      }
+      let evenCount = arr.filter(num => num % 2 === 0).length;
+      let oddCount = arr.filter(num => num % 2 !== 0).length;
+      document.getElementById("result").innerHTML = "Even Count: " + evenCount + ", Odd Count: " + oddCount;
+    }
+
+    // Reverse the array
+    function reverseArray() {
+      let arr = getArray();
+      if (!arr || arr.length === 0) {
+        document.getElementById("result").innerHTML = "Please enter valid numbers!";
+        return;
+      }
+      let reversed = arr.slice().reverse();
+      document.getElementById("result").innerHTML = "Reversed Array: " + reversed.join(", ");
+    }
+  </script>
+
+</body>
+</html>

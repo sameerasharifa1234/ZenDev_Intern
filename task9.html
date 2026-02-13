@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Form Validation with Show Password</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #121212;
+      color: #f0f0f0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .form-container {
+      background: #1e1e1e;
+      padding: 20px;
+      border-radius: 8px;
+      width: 320px;
+    }
+    .form-container h2 {
+      text-align: center;
+      color: #90caf9;
+    }
+    .form-group {
+      margin-bottom: 15px;
+      position: relative;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      border: none;
+      border-radius: 5px;
+    }
+    .error {
+      color: #ff5252;
+      font-size: 0.9em;
+      margin-top: 5px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #1e88e5;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #1565c0;
+    }
+    .toggle-icon {
+      position: absolute;
+      right: 10px;
+      top: 35px;
+      cursor: pointer;
+      color: #90caf9;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>User Form</h2>
+    <form id="userForm">
+      <div class="form-group">
+        <label for="name">Name:</label>
+        <input type="text" id="name">
+        <div class="error" id="nameError"></div>
+      </div>
+      <div class="form-group">
+        <label for="email">Email:</label>
+        <input type="text" id="email">
+        <div class="error" id="emailError"></div>
+      </div>
+      <div class="form-group">
+        <label for="password">Password:</label>
+        <input type="password" id="password">
+        <span class="toggle-icon" onclick="togglePassword()">👁</span>
+        <div class="error" id="passwordError"></div>
+      </div>
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <script>
+    // Toggle password visibility
+    function togglePassword() {
+      let passwordField = document.getElementById("password");
+      if (passwordField.type === "password") {
+        passwordField.type = "text";
+      } else {
+        passwordField.type = "password";
+      }
+    }
+
+    // Form validation
+    document.getElementById("userForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      // Clear previous errors
+      document.getElementById("nameError").textContent = "";
+      document.getElementById("emailError").textContent = "";
+      document.getElementById("passwordError").textContent = "";
+
+      let name = document.getElementById("name").value.trim();
+      let email = document.getElementById("email").value.trim();
+      let password = document.getElementById("password").value.trim();
+      let valid = true;
+
+      // Validate name
+      if (name === "") {
+        document.getElementById("nameError").textContent = "Name cannot be empty.";
+        valid = false;
+      }
+
+      // Validate email
+      if (email === "") {
+        document.getElementById("emailError").textContent = "Email cannot be empty.";
+        valid = false;
+      } else {
+        let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+        if (!emailPattern.test(email)) {
+          document.getElementById("emailError").textContent = "Invalid email format.";
+          valid = false;
+        }
+      }
+
+      // Validate password
+      if (password === "") {
+        document.getElementById("passwordError").textContent = "Password cannot be empty.";
+        valid = false;
+      }
+
+      // If all valid
+      if (valid) {
+        alert("Form submitted successfully!");
+      }
+    });
+  </script>
+</body>
+</html>

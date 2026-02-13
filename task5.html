@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>String & Number Utilities</title>
+</head>
+<body style="background-color:#111; color:#fff; font-family:Arial; text-align:center;">
+
+  <h1>String & Number Utilities</h1>
+
+  <!-- Input field -->
+  <input type="text" id="inputValue" placeholder="Enter text or number">
+  <br><br>
+
+  <!-- Buttons -->
+  <button onclick="reverseString()">Reverse String</button>
+  <button onclick="countVowels()">Count Vowels</button>
+  <button onclick="countDigits()">Count Digits</button>
+
+  <!-- Output area -->
+  <h2 id="result">Result will appear here</h2>
+
+  <!-- JavaScript -->
+  <script>
+    // Reverse a string
+    function reverseString() {
+      let str = document.getElementById("inputValue").value;
+      if (str === "") {
+        document.getElementById("result").innerHTML = "Please enter some text!";
+        return;
+      }
+      let reversed = str.split("").reverse().join("");
+      document.getElementById("result").innerHTML = "Reversed String: " + reversed;
+    }
+
+    // Count vowels in a string
+    function countVowels() {
+      let str = document.getElementById("inputValue").value.toLowerCase();
+      if (str === "") {
+        document.getElementById("result").innerHTML = "Please enter some text!";
+        return;
+      }
+      let vowels = str.match(/[aeiou]/g);
+      let count = vowels ? vowels.length : 0;
+      document.getElementById("result").innerHTML = "Number of Vowels: " + count;
+    }
+
+    // Count digits in a string
+    function countDigits() {
+      let str = document.getElementById("inputValue").value;
+      if (str === "") {
+        document.getElementById("result").innerHTML = "Please enter some text or number!";
+        return;
+      }
+      let digits = str.match(/[0-9]/g);
+      let count = digits ? digits.length : 0;
+      document.getElementById("result").innerHTML = "Number of Digits: " + count;
+    }
+  </script>
+
+</body>
+</html>

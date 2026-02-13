@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>String & Object Utility</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #121212;
+      color: #f0f0f0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+    }
+    input, button {
+      padding: 10px;
+      margin: 10px;
+      border-radius: 5px;
+      border: none;
+    }
+    input {
+      width: 250px;
+    }
+    button {
+      background-color: #1e88e5;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #1565c0;
+    }
+    .output {
+      margin-top: 20px;
+      padding: 15px;
+      background: #1e1e1e;
+      border-radius: 8px;
+      width: 80%;
+    }
+    h2 {
+      color: #90caf9;
+    }
+    pre {
+      background: #2c2c2c;
+      padding: 10px;
+      border-radius: 5px;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+  <h1>String & Object Utility</h1>
+  <input type="text" id="userInput" placeholder="Enter any string">
+  <button onclick="processString()">Process String</button>
+
+  <div class="output" id="results"></div>
+
+  <script>
+    function processString() {
+      let input = document.getElementById("userInput").value;
+      if (!input) {
+        alert("Please enter a string!");
+        return;
+      }
+
+      // Reverse string
+      let reversed = input.split("").reverse().join("");
+
+      // Count vowels and consonants
+      let vowels = "aeiouAEIOU";
+      let vowelCount = 0, consonantCount = 0;
+      for (let char of input) {
+        if (/[a-zA-Z]/.test(char)) {
+          if (vowels.includes(char)) vowelCount++;
+          else consonantCount++;
+        }
+      }
+
+      // Create user profile object
+      let userProfile = {
+        name: "Sameera",
+        age: 25,
+        skills: ["JavaScript", "React", "Spring Boot"],
+        location: "India"
+      };
+
+      // Loop using for...in
+      let forInOutput = "";
+      for (let key in userProfile) {
+        forInOutput += `${key}: ${userProfile[key]}\n`;
+      }
+
+      // Loop using Object.keys()
+      let objectKeysOutput = "";
+      Object.keys(userProfile).forEach(key => {
+        objectKeysOutput += `${key}: ${userProfile[key]}\n`;
+      });
+
+      // Display results
+      document.getElementById("results").innerHTML = `
+        <h2>Results</h2>
+        <p><strong>Original String:</strong> ${input}</p>
+        <p><strong>Reversed String:</strong> ${reversed}</p>
+        <p><strong>Vowels:</strong> ${vowelCount}, <strong>Consonants:</strong> ${consonantCount}</p>
+        <h2>User Profile Object</h2>
+        <pre>${JSON.stringify(userProfile, null, 2)}</pre>
+        <h2>Loop using for...in</h2>
+        <pre>${forInOutput}</pre>
+        <h2>Loop using Object.keys()</h2>
+        <pre>${objectKeysOutput}</pre>
+      `;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ES6 Features Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #121212;
+      color: #f0f0f0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+    }
+    h1 {
+      color: #90caf9;
+    }
+    .output {
+      background: #1e1e1e;
+      padding: 15px;
+      border-radius: 8px;
+      width: 80%;
+      margin-top: 20px;
+    }
+    pre {
+      background: #2c2c2c;
+      padding: 10px;
+      border-radius: 5px;
+      overflow-x: auto;
+    }
+    button {
+      margin-top: 10px;
+      padding: 10px;
+      background: #1e88e5;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #1565c0;
+    }
+  </style>
+</head>
+<body>
+  <h1>ES6 Features Demo</h1>
+  <button onclick="runDemo()">Run Demo</button>
+  <div class="output" id="results"></div>
+
+  <script>
+    function runDemo() {
+      let output = "";
+
+      // Task 1: var, let, const differences
+      output += "=== Task 1: var, let, const ===\n";
+
+      // var is function-scoped
+      if (true) {
+        var x = 10;
+      }
+      output += "var x (outside block): " + x + "\n"; // accessible
+
+      // let is block-scoped
+      if (true) {
+        let y = 20;
+        output += "let y (inside block): " + y + "\n";
+      }
+      try {
+        output += "let y (outside block): " + y + "\n";
+      } catch (e) {
+        output += "let y (outside block): ERROR (block scoped)\n";
+      }
+
+      // const is block-scoped and cannot be reassigned
+      if (true) {
+        const z = 30;
+        output += "const z (inside block): " + z + "\n";
+      }
+      try {
+        output += "const z (outside block): " + z + "\n";
+      } catch (e) {
+        output += "const z (outside block): ERROR (block scoped)\n";
+      }
+
+      // Task 2: Arrow Functions
+      output += "\n=== Task 2: Arrow Functions ===\n";
+
+      // Old function
+      function addOld(a, b) {
+        return a + b;
+      }
+      output += "Old function addOld(2,3): " + addOld(2,3) + "\n";
+
+      // Arrow function
+      const addNew = (a, b) => a + b;
+      output += "Arrow function addNew(2,3): " + addNew(2,3) + "\n";
+
+      // this behavior comparison
+      output += "\n=== this Keyword Behavior ===\n";
+
+      // Normal function with this
+      const obj1 = {
+        value: 100,
+        showValue: function() {
+          return "Normal function this.value: " + this.value;
+        }
+      };
+      output += obj1.showValue() + "\n";
+
+      // Arrow function with this
+      const obj2 = {
+        value: 200,
+        showValue: () => {
+          return "Arrow function this.value: " + this.value;
+        }
+      };
+      output += obj2.showValue() + "\n";
+
+      output += "\nNote: Arrow functions do not bind their own 'this'. They inherit 'this' from the surrounding scope.";
+
+      // Display results
+      document.getElementById("results").innerHTML = "<pre>" + output + "</pre>";
+    }
+  </script>
+</body>
+</html>

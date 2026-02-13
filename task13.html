@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ES6 Features: Template Literals & Destructuring</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #121212;
+      color: #f0f0f0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+    }
+    h1 {
+      color: #90caf9;
+    }
+    .card {
+      background: #1e1e1e;
+      padding: 20px;
+      border-radius: 8px;
+      width: 300px;
+      margin: 15px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    }
+    .card h2 {
+      margin: 0;
+      color: #ffca28;
+    }
+    .card p {
+      margin: 5px 0;
+    }
+    .output {
+      background: #1e1e1e;
+      padding: 15px;
+      border-radius: 8px;
+      width: 80%;
+      margin-top: 20px;
+    }
+    pre {
+      background: #2c2c2c;
+      padding: 10px;
+      border-radius: 5px;
+      overflow-x: auto;
+    }
+    button {
+      margin-top: 10px;
+      padding: 10px;
+      background: #1e88e5;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #1565c0;
+    }
+  </style>
+</head>
+<body>
+  <h1>ES6 Features Demo</h1>
+  <button onclick="runDemo()">Run Demo</button>
+  <div id="cardContainer"></div>
+  <div class="output" id="results"></div>
+
+  <script>
+    function runDemo() {
+      let output = "";
+
+      // Task 3: Template Literals - Create dynamic HTML card
+      const user = {
+        name: "Sameera",
+        email: "sameera@example.com",
+        age: 25
+      };
+
+      // Using template literal to build card HTML
+      const cardHTML = `
+        <div class="card">
+          <h2>${user.name}</h2>
+          <p>Email: ${user.email}</p>
+          <p>Age: ${user.age}</p>
+        </div>
+      `;
+      document.getElementById("cardContainer").innerHTML = cardHTML;
+
+      output += "=== Task 3: Template Literals ===\n";
+      output += "Dynamic HTML card created using template literals.\n";
+
+      // Task 4: Destructuring
+      output += "\n=== Task 4: Destructuring ===\n";
+
+      // Array destructuring
+      const colors = ["red", "green", "blue"];
+      const [first, second, third] = colors;
+      output += `Array destructuring: first=${first}, second=${second}, third=${third}\n`;
+
+      // Object destructuring
+      const person = { name: "Alex", age: 30, city: "Chennai" };
+      const { name, age, city } = person;
+      output += `Object destructuring: name=${name}, age=${age}, city=${city}\n`;
+
+      // Swap values using destructuring
+      let a = 10, b = 20;
+      [a, b] = [b, a];
+      output += `Swap values using destructuring: a=${a}, b=${b}\n`;
+
+      // Display results
+      document.getElementById("results").innerHTML = "<pre>" + output + "</pre>";
+    }
+  </script>
+</body>
+</html>

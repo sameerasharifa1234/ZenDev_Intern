@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>LocalStorage Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #121212;
+      color: #f0f0f0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+    }
+    .form-container {
+      background: #1e1e1e;
+      padding: 20px;
+      border-radius: 8px;
+      width: 320px;
+      margin-bottom: 20px;
+    }
+    .form-container h2 {
+      text-align: center;
+      color: #90caf9;
+    }
+    .form-group {
+      margin-bottom: 15px;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      border: none;
+      border-radius: 5px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      background: #1e88e5;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #1565c0;
+    }
+    .output {
+      background: #1e1e1e;
+      padding: 15px;
+      border-radius: 8px;
+      width: 320px;
+    }
+    .output h3 {
+      color: #90caf9;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>User Form</h2>
+    <form id="userForm">
+      <div class="form-group">
+        <label for="name">Name:</label>
+        <input type="text" id="name">
+      </div>
+      <div class="form-group">
+        <label for="email">Email:</label>
+        <input type="text" id="email">
+      </div>
+      <button type="submit">Save Data</button>
+    </form>
+    <button id="retrieveBtn">Retrieve Data</button>
+    <button id="clearBtn">Clear Storage</button>
+  </div>
+
+  <div class="output" id="output">
+    <h3>Saved Data:</h3>
+    <p id="savedData">No data saved yet.</p>
+  </div>
+
+  <script>
+    // Save form data to localStorage
+    document.getElementById("userForm").addEventListener("submit", function(event) {
+      event.preventDefault(); //This used to stop the browser from Refreshing
+      let name = document.getElementById("name").value.trim();
+      let email = document.getElementById("email").value.trim();
+
+      if (name && email) {
+        localStorage.setItem("userName", name);
+        localStorage.setItem("userEmail", email);
+        alert("Data saved successfully!");
+      } else {
+        alert("Please fill in all fields.");
+      }
+    });
+
+    // Retrieve and display saved data
+    document.getElementById("retrieveBtn").addEventListener("click", function() {
+      let name = localStorage.getItem("userName");
+      let email = localStorage.getItem("userEmail");
+
+      if (name && email) {
+        document.getElementById("savedData").textContent = `Name: ${name}, Email: ${email}`;
+      } else {
+        document.getElementById("savedData").textContent = "No data saved yet.";
+      }
+    });
+
+    // Clear storage
+    document.getElementById("clearBtn").addEventListener("click", function() {
+      localStorage.clear();
+      document.getElementById("savedData").textContent = "No data saved yet.";
+      alert("Storage cleared!");
+    });
+  </script>
+</body>
+</html>

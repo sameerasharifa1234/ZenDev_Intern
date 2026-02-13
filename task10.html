@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Events Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #121212;
+      color: #f0f0f0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .light-theme {
+      background-color: #f0f0f0;
+      color: #121212;
+    }
+    button {
+      padding: 10px 15px;
+      margin: 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      background-color: #1e88e5;
+      color: white;
+    }
+    button:hover {
+      background-color: #1565c0;
+    }
+    textarea {
+      width: 300px;
+      height: 100px;
+      padding: 10px;
+      border-radius: 5px;
+      border: none;
+      margin-top: 10px;
+    }
+    .counter {
+      margin-top: 5px;
+      font-size: 0.9em;
+      color: #90caf9;
+    }
+  </style>
+</head>
+<body>
+  <h1>Events Demo</h1>
+
+  <!-- Button click counter -->
+  <button id="clickBtn">Click Me</button>
+  <p id="clickCount">Button clicked: 0 times</p>
+
+  <!-- Theme toggle -->
+  <button id="themeBtn">Toggle Theme</button>
+
+  <!-- Textarea with character counter -->
+  <textarea id="textArea" placeholder="Type something..."></textarea>
+  <div class="counter" id="charCount">Characters: 0</div>
+
+  <script>
+    // Button click counter
+    let count = 0;
+    document.getElementById("clickBtn").addEventListener("click", function() {
+      count++;
+      document.getElementById("clickCount").textContent = "Button clicked: " + count + " times";
+    });
+
+    // Theme toggle
+    document.getElementById("themeBtn").addEventListener("click", function() {
+      document.body.classList.toggle("light-theme");
+    });
+
+    // Real-time character counter
+    document.getElementById("textArea").addEventListener("input", function() {
+      let length = this.value.length;
+      document.getElementById("charCount").textContent = "Characters: " + length;
+    });
+  </script>
+</body>
+</html>

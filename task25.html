@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Expense Tracker</title>
+  <style>
+    body {
+      background: #111;
+      color: #eee;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      padding: 40px;
+    }
+    .container {
+      background: #222;
+      padding: 20px;
+      border-radius: 8px;
+      width: 500px;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    input, select {
+      padding: 10px;
+      margin: 5px;
+      border: none;
+      border-radius: 5px;
+    }
+    button {
+      padding: 10px;
+      margin: 5px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      background: #444;
+      color: #fff;
+    }
+    button:hover {
+      background: #666;
+    }
+    table {
+      width: 100%;
+      margin-top: 20px;
+      border-collapse: collapse;
+    }
+    th, td {
+      padding: 10px;
+      text-align: center;
+      border-bottom: 1px solid #555;
+    }
+    .summary {
+      margin-top: 20px;
+      padding: 10px;
+      background: #333;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Expense Tracker</h1>
+    <div>
+      <input type="text" id="descInput" placeholder="Description">
+      <input type="number" id="amountInput" placeholder="Amount">
+      <select id="typeInput">
+        <option value="income">Income</option>
+        <option value="expense">Expense</option>
+      </select>
+      <button id="addBtn">Add</button>
+      <button id="summaryBtn">Monthly Summary</button>
+      <button id="currencyBtn">Fetch Currency Rates</button>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Description</th>
+          <th>Amount</th>
+          <th>Type</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody id="transactionTable"></tbody>
+    </table>
+    <div class="summary" id="summary"></div>
+    <div class="summary" id="currency"></div>
+  </div>
+
+  <script>
+    let transactions = JSON.parse(localStorage.getItem("transactions")) || [];
+
+    // Render transactions
+    const renderTransactions = () => {
+      document.getElementById("transactionTable").innerHTML = transactions.map(t => `
+        <tr>
+          <td>${t.desc}</td>
+          <td>${t.amount}</td>
+          <td>${t.type}</td>
+          <td>${t.date}</td>
+        </tr>
+      `).join("");
+    };
+
+    // Add transaction
+    const addTransaction = () => {
+      const desc = document.getElementById("descInput").value.trim();
+      const amount = parseFloat(document.getElementById("amountInput").value);
+      const type = document.getElementById("typeInput").value;
+      if (desc && !isNaN(amount)) {
+        const newTransaction = { desc, amount, type, date: new Date().toLocaleDateString() };
+        transactions = [...transactions, newTransaction]; // Spread operator
+        localStorage.setItem("transactions", JSON.stringify(transactions));
+        renderTransactions();
+        document.getElementById("descInput").value = "";
+        document.getElementById("amountInput").value = "";
+      }
+    };
+
+    // Monthly summary
+    const monthlySummary = () => {
+      const income = transactions
+        .filter(t => t.type === "income")
+        .reduce((sum, t) => sum + t.amount, 0);
+      const expense = transactions
+        .filter(t => t.type === "expense")
+        .reduce((sum, t) => sum + t.amount, 0);
+      const balance = income - expense;
+      document.getElementById("summary").innerText =
+        `Income: ${income} | Expense: ${expense} | Balance: ${balance}`;
+    };
+
+    // Async fetch currency rates
+    const fetchCurrencyRates = async () => {
+      try {
+        const res = await fetch("https://api.exchangerate-api.com/v4/latest/USD");
+        const data = await res.json();
+        document.getElementById("currency").innerText =
+          `1 USD = ${data.rates.INR} INR | ${data.rates.EUR} EUR`;
+      } catch (err) {
+        document.getElementById("currency").innerText = "Error fetching currency rates.";
+      }
+    };
+
+    // Event listeners
+    document.getElementById("addBtn").addEventListener("click", () => addTransaction());
+    document.getElementById("summaryBtn").addEventListener("click", () => monthlySummary());
+    document.getElementById("currencyBtn").addEventListener("click", () => fetchCurrencyRates());
+
+    // Initial render
+    renderTransactions();
+  </script>
+</body>
+</html>

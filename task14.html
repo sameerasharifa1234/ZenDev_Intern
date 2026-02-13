@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ES6 Features Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #121212;
+      color: #f0f0f0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+    }
+    h1 {
+      color: #90caf9;
+    }
+    .output {
+      background: #1e1e1e;
+      padding: 15px;
+      border-radius: 8px;
+      width: 80%;
+      margin-top: 20px;
+    }
+    pre {
+      background: #2c2c2c;
+      padding: 10px;
+      border-radius: 5px;
+      overflow-x: auto;
+    }
+    button {
+      margin-top: 10px;
+      padding: 10px;
+      background: #1e88e5;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #1565c0;
+    }
+  </style>
+</head>
+<body>
+  <h1>ES6 Features Demo</h1>
+  <button onclick="runDemo()">Run Demo</button>
+  <div class="output" id="results"></div>
+
+  <script>
+    function runDemo() {
+      let output = "";
+
+      // Task 5: Spread & Rest Operator
+      output += "=== Task 5: Spread & Rest Operator ===\n";
+
+      // Clone arrays
+      const arr1 = [1, 2, 3];
+      const arrClone = [...arr1];
+      output += "Original array: " + arr1 + "\n";
+      output += "Cloned array: " + arrClone + "\n";
+
+      // Merge multiple arrays
+      const arr2 = [4, 5];
+      const arr3 = [6, 7];
+      const merged = [...arr1, ...arr2, ...arr3];
+      output += "Merged arrays: " + merged + "\n";
+
+      // Clone objects
+      const obj1 = { name: "Sameera", age: 25 };
+      const objClone = { ...obj1 };
+      output += "Cloned object: " + JSON.stringify(objClone) + "\n";
+
+      // Function with unlimited arguments using rest
+      function sumAll(...numbers) {
+        return numbers.reduce((acc, val) => acc + val, 0);
+      }
+      output += "Sum of (1,2,3,4,5): " + sumAll(1,2,3,4,5) + "\n";
+
+      // Task 6: Default Parameters
+      output += "\n=== Task 6: Default Parameters ===\n";
+
+      function calculateTotal(price, discount = 0.1) {
+        return price - (price * discount);
+      }
+      output += "Price 100 with default discount (10%): " + calculateTotal(100) + "\n";
+      output += "Price 100 with custom discount (20%): " + calculateTotal(100, 0.2) + "\n";
+
+      // Task 7: Enhanced Object Literals
+      output += "\n=== Task 7: Enhanced Object Literals ===\n";
+
+      const name = "Alex";
+      const age = 30;
+      const city = "Chennai";
+
+      // Shorthand properties
+      const person = { name, age, city };
+      output += "Shorthand object: " + JSON.stringify(person) + "\n";
+
+      // Dynamic property names
+      const dynamicKey = "score";
+      const student = {
+        id: 1,
+        [dynamicKey]: 95
+      };
+      output += "Dynamic property object: " + JSON.stringify(student) + "\n";
+
+      // Display results
+      document.getElementById("results").innerHTML = "<pre>" + output + "</pre>";
+    }
+  </script>
+</body>
+</html>

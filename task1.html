@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timeless Watches</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+        }
+        .header{
+            margin-top: 20px;
+            background-color: rgba(6, 24, 25, 0.735);
+            color: white;
+        }
+        body{
+            margin: 0;
+            padding: 0;
+        }
+        nav{
+            padding: 15px;
+        }
+        li,ul,h3{
+            display: inline;
+        }
+        ul{
+            margin-left: 40%;
+        }
+        .container{
+            margin-top: 30px;
+            width: 1000px;
+            height: 800px;
+            display: flex;
+        }
+        .info{
+            width: 500px;
+            height: 800px;
+        }
+        .main{
+            width: 500px;
+            height: 650px;
+            border: 0px solid white;
+            border-radius: 3px;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.3);
+        }
+        section img{
+            border: 0px solid white;
+            border-radius: 3px;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.3);
+        }
+        #info{
+            margin-left: 50px ;
+            width: 500px;
+            height: 800px;
+        }
+        #main{
+            padding-top: 50px;
+            width: 500px;
+            height: 650px;
+            border: 0px solid white;
+            border-radius: 0px;
+            box-shadow: 0px 5px 15px rgba(0,0,0,0.3);
+        }
+        .review-line {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: Arial, sans-serif;
+            font-size: 18px;
+        }
+
+.stars {
+  color: gold;
+  font-size: 20px;
+}
+
+.review-text {
+  color: #333;
+  font-weight: bold;
+}
+.quantity-selector {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.quantity-selector button {
+  width: 30px;
+  height: 30px;
+  font-size: 18px;
+  background: #ddd;
+  border: none;
+  cursor: pointer;
+}
+
+.quantity-selector input {
+  width: 40px;
+  height: 30px;
+  text-align: center;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+.add-to-bag {
+  background-color: #003366;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  font-size: 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-bottom: 30px;
+}
+
+/* Promotional Banner */
+.promo-banner {
+  background-color: #fff;
+  border: 2px dashed rgba(6, 24, 25, 0.735);
+  padding: 20px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.promo-banner h3 {
+  margin: 0 0 10px;
+  font-size: 20px;
+  color: #003366;
+}
+
+.promo-banner p {
+  margin: 0 0 15px;
+  font-size: 16px;
+  color: #333;
+}
+
+.promo-banner button {
+  background-color: #003366;
+  color: white;
+  padding: 8px 16px;
+  border: none;
+  font-size: 14px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+    </style>
+</head>
+<body>
+    <div class="header">
+        <nav>
+        <h3>TIMELESS WATCHES</h3>
+         <ul>
+                <li>
+                   <a href="#"><input type="search" id="movie" placeholder="Search" />
+                        <button type="submit">🔎︎   </button></a>    
+                </li>
+                <li><a>Shop              |</a></li>
+                <li><a>New Arrivals            |</a></li>
+                <li><a>Brands               |</a></li>
+                <li><a>About              |</a></li>
+                <li><a>Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+    <center>
+    <div class="container">
+        <div class="info">
+            <div class="main">
+                <img src="./img/w1.jpg" width="400px" height="650px">
+            </div>
+            <br>
+            <section>
+                <img src="./img/w3.jpg" width="120px" height="100px">
+                <img src="./img/w4.jpg" width="120px" height="100px">
+                <img src="./img/w5.jpg" width="120px" height="100px">
+                <img src="./img/w6.jpg" width="120px" height="100px">
+            </section>
+        </div>
+        <div id="info">
+            <div id="main">
+                <h1>Elegant Luxury Watch</h1>
+                <h5 style="color:rgba(6, 24, 25, 0.735);">PRESTIGE TIME CO.</h5>
+                <br>
+                <h2 style="color:rgba(6, 24, 25, 0.735);display: inline;">$499
+                    <h2 style="color:grey;text-decoration: line-through; display: inline ;">$799</h2>
+                    <h2 style="color:rgba(6, 24, 25, 0.735);display: inline;">38%OFF</h2>
+                    <br>
+                    <br>
+                    <br>
+                    <p style="display: flex;"><center>This luxurious timepiece combines elegence with precision craftsmanship. Perfect for formal occassions or everyday wear, it features premium materials and impeaccable design.</center></p>
+                </h2>
+                <br>
+                <br>
+                <div class="review-line">
+                   <span class="stars">★★★★★</span>
+                   <span class="review-text">Rated 4.8/5(256 reviews)</span>
+                </div>
+                <br>
+                <div class="quantity-selector">
+  <button>-</button>
+  <input type="text" value="1">
+  <button>+</button>
+</div>
+<br>
+<!-- Add to Bag Button -->
+<button class="add-to-bag">Add to Bag</button>
+<br>
+<!-- Promotional Banner -->
+<div class="promo-banner">
+  <h3 style="color: rgba(6, 24, 25, 0.735);">Limited-Time Offer!</h3>
+  <p>Get an additional 10% off your first purchase when you sign up for our newsletter.</p>
+  <button>Sign Up Now</button>
+</div>
+
+            </div>
+        </div>
+    </div>
+    </center>
+</body>
+</html>

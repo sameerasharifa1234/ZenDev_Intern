@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Callback Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #121212;
+      color: #f5f5f5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+    }
+    h1 {
+      color: #00e676;
+    }
+    .card {
+      background: #1e1e1e;
+      padding: 20px;
+      margin: 15px;
+      border-radius: 8px;
+      width: 400px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+      text-align: center;
+    }
+    button {
+      padding: 10px 15px;
+      margin-top: 10px;
+      border-radius: 5px;
+      border: none;
+      background: #00e676;
+      color: #121212;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #1db954;
+    }
+    .highlight {
+      color: #ff9800;
+      font-weight: bold;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Callback Function Example</h1>
+
+  <div class="card">
+    <p>Click the button to simulate an async task.</p>
+    <button onclick="startTask()">Start Task</button>
+    <p id="status" class="highlight"></p>
+  </div>
+
+  <script>
+    // Function that accepts another function (callback)
+    function asyncTask(callback) {
+      document.getElementById("status").textContent = "Task started... ⏳";
+      
+      // Simulate async operation with setTimeout
+      setTimeout(() => {
+        const result = "Task completed successfully ✅";
+        callback(result); // Call the callback with result
+      }, 2000); // 2-second delay
+    }
+
+    // Function to start the task
+    function startTask() {
+      asyncTask(function(message) {
+        document.getElementById("status").textContent = message;
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Review</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+        }
+        body{
+            margin: 0;
+            padding: 0;
+            background-color: black;
+        }
+        nav{
+            background-color: grey;
+            color: black;
+            padding: 15px;
+        }
+        li,ul,h1{
+            display: inline;
+        }
+        ul{
+            margin-left: 50%;
+        }
+        .container{
+            margin-top: 30px;
+            width: 1000px;
+            height: 500px;
+            align-items: center;
+            display: flex;
+            border: 3px solid white;
+        }
+        h2{
+            color: white;
+        }
+    .grid-container {
+      display: grid; /* enables grid layout */
+      grid-template-columns: repeat(3, 1fr); /* 3 equal-width columns */
+      grid-gap: 10px; /* spacing between items */
+      background-color: black;
+      padding: 10px;
+    }
+
+    .grid-item {
+      background-color: grey;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 18px;
+    }
+    .container1{
+    width: 800px;
+    height: 500px;
+    position: absolute;
+    transform: translate(-40%,110%);
+    top: 50%;
+    left: 50%;
+    overflow:hidden;
+    border: 2px dotted rgba(203, 194, 194, 0.557);
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(219, 222, 223, 0.553);
+}
+.wrapper{
+    width: 500%;
+    overflow:hidden;
+    display: flex;
+    animation: slide infinite 40s ;
+}
+
+@keyframes slide {
+  0% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(0);
+  }
+  30% {
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(-100%);
+  }
+  55% {
+    transform: translateX(-200%);
+  }
+  75% {
+    transform: translateX(-200%);
+  }
+  80% {
+    transform: translateX(-300%);
+  }
+  100% {
+    transform: translateX(-300%);
+  }
+}
+
+    </style>
+</head>
+<body>
+     <div class="header">
+        <nav>
+            <h1>CineCritics</h1>
+            <ul>
+                <li><a href="#">Menu  </a></li>
+                <li>
+                   
+                    <a href="#"><input type="search" id="movie" placeholder="Find a Movie" />
+                        <button type="submit">Search</button></a>    
+                </li>
+                <li><a href="#">✚ WatchList  </a></li>
+                <li><a href="#">Sign In  </a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+    <center>   
+    <div class="container">
+        <iframe width="1200" height="500" src="https://www.youtube.com/embed/J9PRDpxw-xg?si=GG96fYMCgznpVK1t" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    </center> 
+    <br>
+
+    <center>
+        <h2>Recent Movies</h2>
+    </center>
+    <div class="grid-container"> 
+        <div class="grid-item">Parasakthi</div> 
+        <div class="grid-item">Jana Nayagan</div> 
+        <div class="grid-item">Sirai</div> 
+        <div class="grid-item">LBW</div> 
+        <div class="grid-item">Heartbeat</div> 
+        <div class="grid-item">Dude</div> 
+    </div>
+    <div class="container1">
+        <div class="wrapper">
+            <img src="/img/b2.jpg" width="800px" height="500px">
+            <img src="/img/b3.jpg" width="800px" height="500px">
+            <img src="/img/b4.jpg" width="800px" height="500px">
+            <img src="/img/b5.jpg" width="800px" height="500px">
+            <img src="/img/b6.jpg" width="800px" height="500px">
+        </div>
+    </div>
+</body>
+</html>

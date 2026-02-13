@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Management System</title>
+  <style>
+    body {
+      background: #111;
+      color: #eee;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      padding: 40px;
+    }
+    .container {
+      background: #222;
+      padding: 20px;
+      border-radius: 8px;
+      width: 500px;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    input {
+      padding: 10px;
+      margin: 5px;
+      border: none;
+      border-radius: 5px;
+    }
+    button {
+      padding: 10px;
+      margin: 5px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      background: #444;
+      color: #fff;
+    }
+    button:hover {
+      background: #666;
+    }
+    table {
+      width: 100%;
+      margin-top: 20px;
+      border-collapse: collapse;
+    }
+    th, td {
+      padding: 10px;
+      text-align: center;
+      border-bottom: 1px solid #555;
+    }
+    .actions button {
+      font-size: 12px;
+      padding: 5px 8px;
+      margin: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Student Management System</h1>
+    <div>
+      <input type="text" id="nameInput" placeholder="Student Name">
+      <input type="number" id="marksInput" placeholder="Marks">
+      <button id="addBtn">Add Student</button>
+      <button id="filterBtn">Filter Passed</button>
+      <button id="avgBtn">Average Marks</button>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Marks</th>
+          <th>Grade</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="studentTable"></tbody>
+    </table>
+    <div id="summary"></div>
+  </div>
+
+  <script>
+    let students = [];
+
+    // Calculate grade based on marks
+    const calculateGrade = marks => {
+      if (marks >= 90) return "A";
+      if (marks >= 75) return "B";
+      if (marks >= 50) return "C";
+      return "F";
+    };
+
+    // Render students
+    const renderStudents = list => {
+      document.getElementById("studentTable").innerHTML = list.map((s, i) => `
+        <tr>
+          <td>${s.name}</td>
+          <td>${s.marks}</td>
+          <td>${calculateGrade(s.marks)}</td>
+          <td class="actions">
+            <button onclick="updateMarks(${i})">Update</button>
+            <button onclick="deleteStudent(${i})">Delete</button>
+          </td>
+        </tr>
+      `).join("");
+    };
+
+    // Add student
+    const addStudent = () => {
+      const name = document.getElementById("nameInput").value.trim();
+      const marks = parseInt(document.getElementById("marksInput").value);
+      if (name && !isNaN(marks)) {
+        students = [...students, { name, marks }]; // Spread operator
+        renderStudents(students);
+        document.getElementById("nameInput").value = "";
+        document.getElementById("marksInput").value = "";
+      }
+    };
+
+    // Update marks
+    window.updateMarks = index => {
+      const newMarks = prompt("Enter new marks:", students[index].marks);
+      if (newMarks !== null && !isNaN(newMarks)) {
+        students[index].marks = parseInt(newMarks);
+        renderStudents(students);
+      }
+    };
+
+    // Delete student
+    window.deleteStudent = index => {
+      students.splice(index, 1);
+      renderStudents(students);
+    };
+
+    // Filter passed students
+    const filterPassed = () => {
+      const passed = students.filter(s => s.marks >= 50); // filter
+      renderStudents(passed);
+    };
+
+    // Calculate average marks
+    const averageMarks = () => {
+      if (students.length === 0) return;
+      const avg = students.reduce((sum, s) => sum + s.marks, 0) / students.length; // reduce
+      document.getElementById("summary").innerText = `Average Marks: ${avg.toFixed(2)}`;
+    };
+
+    // Event listeners
+    document.getElementById("addBtn").addEventListener("click", () => addStudent());
+    document.getElementById("filterBtn").addEventListener("click", () => filterPassed());
+    document.getElementById("avgBtn").addEventListener("click", () => averageMarks());
+  </script>
+</body>
+</html>
